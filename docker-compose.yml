@@ -1,0 +1,10 @@
+# Start the booth with one command:  docker compose up
+# Then open http://localhost:3000 in Google Chrome.
+# No API keys are needed: voice runs inside the browser.
+services:
+  booth:
+    image: nginx:1.27-alpine
+    ports:
+      - "3000:80"
+    volumes:
+      - ./app:/usr/share/nginx/html:ro
