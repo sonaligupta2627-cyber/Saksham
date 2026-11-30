@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saksham - Voice Bank Slip Booth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="screen" data-view="idle">
+
+    <!-- Nobody at the booth: calm welcome screen -->
+    <section id="idle" class="view">
+      <div class="halo"></div>
+      <h1>नमस्ते</h1>
+      <p id="idleGloss" class="gloss">Welcome. Please step up to begin.</p>
+      <!-- Demo only: a real booth starts when its sensor sees a person -->
+      <p class="demo-hint">Demo: press <kbd>A</kbd> on the keyboard to pretend a person has stepped up to the booth.</p>
+    </section>
+
+    <!-- Someone is at the booth: one question at a time -->
+    <section id="talk" class="view" hidden>
+      <div id="topbar" class="topbar" hidden></div>
+      <div id="question" class="question"></div>
+      <div id="gloss" class="gloss"></div>
+      <div id="bignum" class="bignum"></div>
+
+      <div id="slot" class="slot" hidden>
+        <div id="slotArrow" class="slot-arrow">&#11015;</div>
+        <div class="slot-mouth"></div>
+        <div id="slotLabel" class="slot-label">PASSBOOK SLOT</div>
+      </div>
+
+      <div id="slipWrap" hidden></div>
+
+      <div id="heard" class="heard"></div>
+
+      <div id="mic" class="mic" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+      </div>
+
+      <!-- Touch backup: appears after about 8 seconds of silence or the first failed try -->
+      <div id="assist" class="assist" hidden></div>
+      <div id="note" class="note"></div>
+    </section>
+  </main>
+
+  <!-- Keyboard along the bottom of the screen: appears only when the machine could not understand a spoken name -->
+  <div id="kbd" class="kbd" hidden></div>
+
+  <!-- Presenter panel: simulates the sensor and the passbook slot for the demo.
+       It is NOT part of the customer's experience. Press P to open or close it. -->
+  <aside id="presenter" class="presenter" data-open="false">
+    <button id="pToggle" class="p-toggle" type="button" title="Presenter panel (P)">Presenter</button>
+    <div class="p-body">
+      <p class="p-title">Presenter panel <span>(not part of the customer's experience)</span></p>
+      <div class="p-row">
+        <button type="button" data-act="arrive">Person arrives (A)</button>
+        <button type="button" data-act="passbook">Passbook placed (B)</button>
+        <button type="button" data-act="leave">Person leaves (L)</button>
+      </div>
+      <form id="pForm" class="p-row">
+        <input id="pInput" type="text" placeholder="Type what the person says, e.g. nikalna" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <div class="p-row">
+        <label><input type="checkbox" id="pGloss" checked> English captions</label>
+        <label>Customer <select id="pCustomer"></select></label>
+      </div>
+      <p class="p-hint">Keys: A, B, L, P. Voice needs Chrome. Sample data only.</p>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
